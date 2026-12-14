@@ -2,19 +2,22 @@
 esp32c2 = "run --release --no-default-features --features=esp32c2 --target=riscv32imc-unknown-none-elf"
 esp32c3 = "run --release --no-default-features --features=esp32c3 --target=riscv32imc-unknown-none-elf"
 esp32c6 = "run --release --no-default-features --features=esp32c6 --target=riscv32imac-unknown-none-elf"
-esp32h2 = "run --release --no-default-features --features=esp32h2 --target=riscv32imac-unknown-none-elf"
+# Runs the sensor driver unit tests on the development machine.
+test-drivers = "test -p qsen-drivers --target host-tuple"
 
 [target.'cfg(all(target_arch = "riscv32", target_os = "none"))']
 runner = "espflash flash --monitor"
-
-[build]
 rustflags = [
+  "-C", "link-arg=-Tlinkall.x",
   # Required to obtain backtraces (e.g. when using the "esp-backtrace" crate.)
   # NOTE: May negatively impact performance of produced code
   "-C", "force-frame-pointers",
 ]
 
+[build]
 target = "riscv32imac-unknown-none-elf" # adding default target for rust-analyzer
 
 [env]
 ESP_LOG = "info"
+# Station only: dropping soft-AP support saves RAM and flash.
+ESP_RADIO_CONFIG_WIFI_SOFTAP_SUPPORT = "false"

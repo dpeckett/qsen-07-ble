@@ -128,10 +128,9 @@ USB.
 
 ## Issues
 
-* The AHT20 reads high: about +3.7 °C and +7 %RH on the reference unit with
-  Wi-Fi running (+3 °C under BLE). The temperature error is self-heating inside
-  the enclosure; the humidity error is not explained by heat alone, since a
-  warmer sensor would read *lower* humidity. Both are corrected with fixed
+* The AHT20 reads high: about +5 °C on the reference unit with
+  Wi-Fi running. The temperature error is self-heating inside
+  the enclosure. Both are corrected with fixed
   offsets (`TEMPERATURE_OFFSET_C` and `HUMIDITY_OFFSET_PCT` in
   [`src/config.rs`](src/config.rs)), which are only exact near the conditions
   they were measured at. Calibrate your own unit against a reference after

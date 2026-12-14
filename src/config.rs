@@ -38,11 +38,11 @@ pub const DEVICE_NAME_PREFIX: &str = "Qsen-07";
 /// enclosure with the ESP32-C6 and its Wi-Fi radio, which warm it. Set by
 /// comparing with a reference thermometer after the board has run for at
 /// least 30 minutes; the `[raw]` log line shows the uncorrected value.
-pub const TEMPERATURE_OFFSET_C: f32 = -3.7;
+pub const TEMPERATURE_OFFSET_C: f32 = -5.0;
 
 /// Added to the AHT20's relative humidity reading, set the same way against
 /// a reference hygrometer. The result is clamped to 0–100 %.
-pub const HUMIDITY_OFFSET_PCT: f32 = -7.3;
+pub const HUMIDITY_OFFSET_PCT: f32 = 0.0;
 
 /// Fraction of ambient light that reaches the BH1750 through the enclosure's
 /// cover (~20 %).
