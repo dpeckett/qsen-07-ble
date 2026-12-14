@@ -1,0 +1,16 @@
+[package]
+name = "qsen-drivers"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Async, no_std drivers for the AGS10, AHT20, BH1750 and BMP280 sensors"
+license-file = "../LICENSE"
+publish = false
+
+[dependencies]
+embedded-hal = "1.0.0"
+embedded-hal-async = "1.0.0"
+
+[dev-dependencies]
+embassy-futures = "0.1.2"
+embedded-hal-mock = { version = "0.11.1", default-features = false, features = ["eh1", "embedded-hal-async"] }
